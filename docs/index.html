@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Boundless Reads — Modern Glass Book Library</title>
+    <title>Boundless Reads — Online Book Store</title>
     <!-- Favicon -->
     <link rel="shortcut icon" href="assets/logo.png" type="image/x-icon" />
     <!-- Tailwind CSS v4 CDN -->
@@ -13,1910 +13,635 @@
       src="https://kit.fontawesome.com/bc94aa2890.js"
       crossorigin="anonymous"
     ></script>
-    <!-- Custom Glassmorphism CSS -->
+    <!-- Custom Portfolio-Matched Stylesheet -->
     <link rel="stylesheet" href="style.css" />
   </head>
-  <body class="text-slate-100 flex flex-col min-h-screen antialiased overflow-x-hidden">
-    <!-- Fixed Ambient Glass Backdrop -->
-    <div class="ambient-bg" aria-hidden="true">
-      <div class="ambient-photo"></div>
-      <div class="ambient-scrim"></div>
-      <div class="orb orb-1"></div>
-      <div class="orb orb-2"></div>
-      <div class="orb orb-3"></div>
-    </div>
+  <body
+    class="min-h-screen w-full overflow-x-hidden bg-[var(--bg-primary)] text-[var(--text-primary)] antialiased transition-colors duration-500 selection:bg-[#7C5CFF] selection:text-white"
+  >
+    <!-- Custom Desktop Cursor -->
+    <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
 
-    <!-- Header & Sticky Floating Glass Navigation -->
-    <header id="home" class="relative z-10 flex flex-col justify-center">
-      <div class="sticky top-3 z-50 px-3 sm:px-5 pt-3">
+    <div class="portfolio-bg relative flex min-h-screen w-full flex-col transition-all duration-500">
+      <!-- Floating Glass Pill Navigation -->
+      <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
         <nav
           id="navbar"
-          class="glass-nav max-w-[1400px] mx-auto rounded-2xl md:rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between gap-3"
+          aria-label="Primary Navigation"
+          class="mx-auto flex max-w-6xl items-center justify-between gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--nav-bg)] px-3.5 py-2 shadow-[0_14px_40px_var(--card-shadow)] backdrop-blur-xl transition-all duration-300 sm:px-5"
         >
-          <!-- Logo -->
-          <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
-            <img
-              src="assets/logo.png"
-              alt="Boundless Reads Logo"
-              class="w-9 h-9 md:w-11 md:h-11 object-contain drop-shadow-md transition-transform duration-300 group-hover:scale-105"
-            />
-            <span class="hidden sm:flex flex-col leading-none">
-              <span class="font-display font-bold text-base md:text-lg tracking-tight text-white">
-                Boundless
-              </span>
-              <span class="text-[10px] uppercase tracking-[0.22em] text-sky-300/90 font-semibold">
-                Reads
-              </span>
+          <!-- Brand -->
+          <a
+            href="#home"
+            data-interactive="true"
+            class="flex shrink-0 items-center gap-2.5 text-sm font-extrabold tracking-tight text-[var(--text-primary)] sm:text-base"
+          >
+            <span
+              class="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-gradient-to-br from-[#7C5CFF] to-[#3B82F6] p-1 shadow-[0_0_16px_rgba(124,92,255,0.38)]"
+            >
+              <img
+                src="assets/logo.png"
+                alt="Boundless Reads"
+                class="h-full w-full object-contain"
+              />
             </span>
+            <span class="hidden sm:inline">Boundless Reads</span>
           </a>
 
-          <!-- Desktop Nav Links -->
-          <ul class="hidden lg:flex items-center gap-1 glass-inner-pill px-2 py-1.5 rounded-full text-sm font-medium">
+          <!-- Desktop Nav Pills -->
+          <ul class="hidden items-center gap-1 lg:flex">
             <li>
-              <a href="#home" class="nav-link px-3.5 py-1.5 rounded-full text-slate-100 hover:text-white transition">
+              <a href="#home" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
                 Home
               </a>
             </li>
             <li>
-              <a href="#about" class="nav-link px-3.5 py-1.5 rounded-full text-slate-200/85 hover:text-white transition">
-                About
-              </a>
-            </li>
-            <li>
-              <a href="#categories" class="nav-link px-3.5 py-1.5 rounded-full text-slate-200/85 hover:text-white transition">
+              <a href="#categories" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
                 Categories
               </a>
             </li>
             <li>
-              <a href="#books" class="nav-link px-3.5 py-1.5 rounded-full text-slate-200/85 hover:text-white transition">
+              <a href="#books" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
                 Books
               </a>
             </li>
             <li>
-              <a href="#ordertrack" class="nav-link px-3.5 py-1.5 rounded-full text-slate-200/85 hover:text-white transition">
-                Track Order
+              <a href="#authors" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
+                Authors
               </a>
             </li>
             <li>
-              <a href="#contact" class="nav-link px-3.5 py-1.5 rounded-full text-slate-200/85 hover:text-white transition">
+              <a href="#ordertrack" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
+                Track
+              </a>
+            </li>
+            <li>
+              <a href="#contact" data-interactive="true" class="nav-link rounded-full px-3.5 py-1.5 text-sm font-semibold transition-all duration-300">
                 Contact
               </a>
             </li>
           </ul>
 
-          <!-- Search + Actions -->
-          <div class="flex items-center gap-2 sm:gap-2.5 flex-1 lg:flex-none justify-end">
-            <!-- Desktop Search -->
-            <div class="hidden md:flex items-center relative w-52 xl:w-64">
-              <i class="fa-solid fa-magnifying-glass text-xs text-slate-300/80 absolute left-3.5 pointer-events-none"></i>
+          <!-- Right Controls -->
+          <div class="flex items-center gap-2">
+            <!-- Compact Search (md+) -->
+            <div class="relative hidden items-center md:flex">
+              <i class="fa-solid fa-magnifying-glass pointer-events-none absolute left-3 text-[11px] text-[var(--text-secondary)]"></i>
               <input
                 id="search-input"
                 type="text"
                 placeholder="Search books..."
                 aria-label="Search books"
-                class="glass-input w-full rounded-full pl-9 pr-8 py-2 text-sm text-white placeholder-slate-300/70"
+                class="w-36 rounded-full border border-[var(--surface-border)] bg-[var(--bg-secondary)] py-1.5 pl-8 pr-7 text-xs text-[var(--text-primary)] outline-none transition placeholder:text-[var(--text-secondary)]/70 focus:w-48 focus:border-[var(--accent-primary)] focus:ring-2 focus:ring-[var(--accent-primary)]/20 xl:w-44"
               />
               <button
                 id="search-clear"
                 type="button"
                 aria-label="Clear search"
-                class="hidden absolute right-2.5 w-5 h-5 rounded-full text-slate-300 hover:text-white items-center justify-center text-xs cursor-pointer"
+                class="absolute right-2 hidden h-4 w-4 cursor-pointer items-center justify-center rounded-full text-[10px] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <i class="fa-solid fa-xmark"></i>
               </button>
             </div>
 
-            <!-- Action Icons -->
+            <!-- Illustrated Day/Night Sky Toggle -->
+            <button
+              id="theme-toggle-nav"
+              type="button"
+              aria-label="Toggle Dark and Light Mode"
+              aria-pressed="false"
+              data-interactive="true"
+              class="sky-toggle sky-toggle-sm"
+            >
+              <span class="sky-stars" aria-hidden="true">
+                <span class="star s1"></span>
+                <span class="star s2"></span>
+                <span class="star s3"></span>
+                <span class="night-horizon"></span>
+              </span>
+              <span class="sky-clouds" aria-hidden="true">
+                <span class="cloud c1"></span>
+                <span class="cloud c2"></span>
+              </span>
+              <span class="sky-knob" aria-hidden="true">
+                <span class="crater cr1"></span>
+                <span class="crater cr2"></span>
+              </span>
+            </button>
+
+            <!-- Wishlist Icon (sm+) -->
             <button
               id="wishlist-btn"
               type="button"
               aria-label="View saved books"
-              class="glass-icon-btn relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center cursor-pointer"
+              data-interactive="true"
+              class="icon-circle relative hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full sm:flex"
             >
-              <i class="fa-regular fa-heart text-sm md:text-[15px]"></i>
-              <span
-                id="wishlist-count"
-                class="glass-count-badge hidden"
-              >0</span>
+              <i class="fa-regular fa-heart text-xs"></i>
+              <span id="wishlist-count" class="count-badge hidden">0</span>
             </button>
 
+            <!-- Cart Icon -->
             <button
               id="cart-btn"
               type="button"
               aria-label="Open cart"
-              class="glass-icon-btn relative w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center cursor-pointer"
+              data-interactive="true"
+              class="icon-circle relative flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
             >
-              <i class="fa-solid fa-bag-shopping text-sm md:text-[15px]"></i>
-              <span
-                id="cart-count"
-                class="glass-count-badge hidden"
-              >0</span>
+              <i class="fa-solid fa-bag-shopping text-xs"></i>
+              <span id="cart-count" class="count-badge hidden">0</span>
             </button>
 
+            <!-- Account Icon (sm+) -->
             <button
               id="login-btn"
               type="button"
-              aria-label="Open account sign in"
-              class="glass-icon-btn w-9 h-9 md:w-10 md:h-10 rounded-full flex items-center justify-center cursor-pointer"
+              aria-label="Open sign in dialog"
+              data-interactive="true"
+              class="icon-circle hidden h-9 w-9 cursor-pointer items-center justify-center rounded-full sm:flex"
             >
-              <i class="fa-regular fa-user text-sm md:text-[15px]"></i>
+              <i class="fa-regular fa-user text-xs"></i>
             </button>
 
-            <!-- Mobile Hamburger -->
+            <!-- Mobile Menu Button -->
             <button
               id="nav-btn"
               type="button"
-              aria-label="Open menu"
-              class="lg:hidden glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
+              aria-label="Open navigation menu"
+              class="icon-circle flex h-9 w-9 cursor-pointer items-center justify-center rounded-full lg:hidden"
             >
-              <i class="fa-solid fa-bars-staggered text-sm"></i>
+              <i class="fa-solid fa-bars-staggered text-xs"></i>
             </button>
           </div>
         </nav>
-      </div>
+      </header>
 
-      <!-- Hero Section -->
-      <section class="max-w-[1400px] w-full mx-auto px-3 sm:px-5 mt-5 mb-8">
-        <div
-          id="hero"
-          class="glass-panel spotlight-card rounded-[2rem] p-6 sm:p-10 lg:p-14 relative overflow-hidden"
+      <main class="flex-1">
+        <!-- Hero Section -->
+        <section
+          id="home"
+          class="relative pt-28 pb-12 sm:pt-32 sm:pb-16 lg:pt-36 lg:pb-18"
         >
-          <!-- Subtle Decorative Glow Inside Hero -->
-          <div class="hero-glow" aria-hidden="true"></div>
-
-          <div class="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
-            <!-- Left Content -->
-            <div class="w-full lg:w-1/2 text-center lg:text-left">
-              <div class="inline-flex items-center gap-2 glass-badge rounded-full px-4 py-1.5 text-xs font-semibold tracking-wide text-sky-200 mb-6 fade-in">
-                <span class="w-2 h-2 rounded-full bg-sky-400 animate-pulse"></span>
-                Curated Digital Bookstore • 2026
+          <div class="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-5 sm:px-8 lg:grid-cols-12 lg:gap-8">
+            <!-- Left Column -->
+            <div class="lg:col-span-6">
+              <div class="fade-in">
+                <div class="inline-flex items-center gap-2 rounded-full border border-[var(--surface-border)] bg-[var(--surface)] px-3.5 py-1.5 backdrop-blur-md">
+                  <span class="relative flex h-2 w-2">
+                    <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#7C5CFF] opacity-75"></span>
+                    <span class="relative inline-flex h-2 w-2 rounded-full bg-[#7C5CFF]"></span>
+                  </span>
+                  <span class="font-mono text-[11px] font-medium tracking-wide text-[var(--text-primary)]">
+                    Curated Book Store · Free Delivery ₹499+
+                  </span>
+                </div>
               </div>
 
-              <h1 class="text-4xl sm:text-5xl xl:text-6xl font-bold text-white leading-[1.1] tracking-tight fade-in delay-1">
-                Welcome to
-                <span class="block mt-1 font-display italic font-semibold text-transparent bg-clip-text bg-gradient-to-r from-sky-200 via-white to-violet-200">
-                  Boundless Reads
+              <h1 class="fade-in delay-1 mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[3.5rem]">
+                <span class="block">Discover your next</span>
+                <span class="mt-1 block bg-gradient-to-r from-[#7C5CFF] via-[#A78BFA] to-[#3B82F6] bg-clip-text text-transparent">
+                  Boundless Read.
                 </span>
               </h1>
 
-              <p class="mt-5 text-base sm:text-lg text-slate-200/80 max-w-lg mx-auto lg:mx-0 leading-relaxed fade-in delay-2">
-                Discover handpicked bestsellers, explore fresh worlds, and curate
-                your personal shelf inside a calm, frosted reading storefront.
+              <p class="fade-in delay-2 mt-4 max-w-lg text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
+                Handpicked self-help, mindset, business, and romance bestsellers at reader-friendly prices — fast dispatch, zero clutter.
               </p>
 
-              <!-- CTA Buttons -->
-              <div class="mt-8 flex flex-wrap items-center gap-3.5 justify-center lg:justify-start fade-in delay-2">
+              <!-- CTA Pills -->
+              <div class="fade-in delay-2 mt-6 flex flex-wrap items-center gap-3">
                 <a
                   href="#books"
-                  class="glass-btn-primary px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center gap-2.5"
+                  data-interactive="true"
+                  class="magnetic-btn btn-gradient inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-white"
                 >
-                  Browse Books
-                  <i class="fa-solid fa-arrow-right text-xs"></i>
+                  <span>Browse Books</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
                 </a>
                 <a
-                  href="#about"
-                  class="glass-btn px-7 py-3.5 rounded-full font-semibold text-sm sm:text-base inline-flex items-center gap-2"
+                  href="#categories"
+                  data-interactive="true"
+                  class="magnetic-btn btn-surface inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold text-[var(--text-primary)]"
                 >
-                  Learn More
+                  <span>Explore Genres</span>
+                  <i class="fa-solid fa-compass text-xs text-[var(--accent-primary)]"></i>
                 </a>
               </div>
 
-              <!-- Quick Glass Stats -->
-              <div class="mt-10 grid grid-cols-3 gap-3 max-w-md mx-auto lg:mx-0 fade-in delay-3">
-                <div class="glass-stat rounded-2xl p-3 text-center lg:text-left">
-                  <p class="text-lg sm:text-xl font-bold text-white">12K+</p>
-                  <p class="text-[11px] sm:text-xs text-slate-300/80">Curated Titles</p>
+              <!-- Compact Portfolio-Style Stat Cards -->
+              <div class="fade-in delay-3 mt-7 grid grid-cols-3 gap-2.5 sm:max-w-md">
+                <div class="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] px-3.5 py-3 backdrop-blur-lg">
+                  <div class="text-base font-extrabold text-[var(--text-primary)] sm:text-lg">12K+</div>
+                  <div class="font-mono text-[10px] font-medium text-[var(--text-secondary)]">Titles</div>
                 </div>
-                <div class="glass-stat rounded-2xl p-3 text-center lg:text-left">
-                  <p class="text-lg sm:text-xl font-bold text-white">4.9★</p>
-                  <p class="text-[11px] sm:text-xs text-slate-300/80">Reader Rating</p>
+                <div class="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] px-3.5 py-3 backdrop-blur-lg">
+                  <div class="text-base font-extrabold text-[var(--text-primary)] sm:text-lg">4.9★</div>
+                  <div class="font-mono text-[10px] font-medium text-[var(--text-secondary)]">Rating</div>
                 </div>
-                <div class="glass-stat rounded-2xl p-3 text-center lg:text-left">
-                  <p class="text-lg sm:text-xl font-bold text-white">24hr</p>
-                  <p class="text-[11px] sm:text-xs text-slate-300/80">Fast Dispatch</p>
+                <div class="rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] px-3.5 py-3 backdrop-blur-lg">
+                  <div class="text-base font-extrabold text-[var(--text-primary)] sm:text-lg">24hr</div>
+                  <div class="font-mono text-[10px] font-medium text-[var(--text-secondary)]">Dispatch</div>
                 </div>
               </div>
             </div>
 
-            <!-- Right Carousel Showcase -->
-            <div class="w-full lg:w-[48%] relative">
-              <div class="glass-showcase rounded-[1.75rem] p-5 sm:p-8 relative overflow-hidden">
-                <div class="h-[260px] sm:h-[340px] lg:h-[390px] overflow-hidden rounded-2xl">
+            <!-- Right Column: Compact Book Bundle Showcase -->
+            <div class="fade-in delay-2 lg:col-span-6">
+              <div class="hero-stage relative mx-auto max-w-lg overflow-hidden rounded-[2rem] border border-[var(--surface-border)] bg-[var(--surface)] p-5 shadow-[0_24px_64px_var(--card-shadow)] backdrop-blur-xl sm:p-6">
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute inset-0 opacity-20"
+                  style="background-image: linear-gradient(to right, rgba(124,92,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(124,92,255,0.22) 1px, transparent 1px); background-size: 28px 28px;"
+                ></div>
+                <div
+                  aria-hidden="true"
+                  class="pointer-events-none absolute -top-12 -right-12 h-48 w-48 rounded-full bg-gradient-to-br from-[#7C5CFF]/30 to-[#3B82F6]/25 blur-3xl"
+                ></div>
+
+                <div class="relative z-10 flex items-center justify-between mb-3">
+                  <span class="font-mono text-[10px] font-medium uppercase tracking-widest text-[var(--accent-primary)]">
+                    FEATURED BUNDLES
+                  </span>
+                  <span class="rounded-full border border-[var(--surface-border)] bg-[var(--bg-secondary)] px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                    Flat 20% Off
+                  </span>
+                </div>
+
+                <div class="relative z-10 h-[250px] overflow-hidden rounded-2xl sm:h-[290px]">
                   <div
                     id="slider"
-                    class="flex transition-transform duration-700 ease-out w-full h-full"
+                    class="flex h-full w-full transition-transform duration-700 ease-out"
                   >
-                    <div class="w-full h-full shrink-0 flex items-center justify-center p-2">
+                    <div class="flex h-full w-full shrink-0 items-center justify-center p-2">
                       <img
                         src="assets/books.png"
-                        alt="Featured Book Bundle"
-                        class="w-full h-full object-contain infinite-hover drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+                        alt="Featured Book Collection"
+                        class="infinite-hover h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(17,26,50,0.28)]"
                       />
                     </div>
-                    <div class="w-full h-full shrink-0 flex items-center justify-center p-2">
+                    <div class="flex h-full w-full shrink-0 items-center justify-center p-2">
                       <img
                         src="assets/books-bundle-2-png.png"
-                        alt="Classic Self-Help Bundle"
-                        class="w-full h-full object-contain infinite-hover drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+                        alt="Self-Help Book Bundle"
+                        class="infinite-hover h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(17,26,50,0.28)]"
                       />
                     </div>
-                    <div class="w-full h-full shrink-0 flex items-center justify-center p-2">
+                    <div class="flex h-full w-full shrink-0 items-center justify-center p-2">
                       <img
                         src="assets/books-bundle-3.png"
                         alt="Bestseller Pack"
-                        class="w-full h-full object-contain infinite-hover drop-shadow-[0_24px_40px_rgba(0,0,0,0.45)]"
+                        class="infinite-hover h-full w-full object-contain drop-shadow-[0_18px_28px_rgba(17,26,50,0.28)]"
                       />
                     </div>
                   </div>
-                </div>
 
-                <!-- Hero Prev / Next Mini Controls -->
-                <button
-                  id="hero-prev"
-                  type="button"
-                  aria-label="Previous slide"
-                  class="glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center absolute left-3 top-1/2 -translate-y-1/2 cursor-pointer"
-                >
-                  <i class="fa-solid fa-chevron-left text-xs"></i>
-                </button>
-                <button
-                  id="hero-next"
-                  type="button"
-                  aria-label="Next slide"
-                  class="glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center absolute right-3 top-1/2 -translate-y-1/2 cursor-pointer"
-                >
-                  <i class="fa-solid fa-chevron-right text-xs"></i>
-                </button>
-
-                <!-- Pill Dots -->
-                <div class="flex items-center justify-center gap-2 mt-4">
-                  <button type="button" aria-label="Slide 1" class="dot is-active"></button>
-                  <button type="button" aria-label="Slide 2" class="dot"></button>
-                  <button type="button" aria-label="Slide 3" class="dot"></button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-    </header>
-
-    <main class="relative z-10 flex-1">
-      <!-- About / Value Props Bento Strip -->
-      <section id="about" class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 fade-in">
-          <div class="glass-card spotlight-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="glass-icon-badge w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-sky-300">
-              <i class="fa-solid fa-truck-fast"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">Express Shipping</h3>
-              <p class="text-xs sm:text-sm text-slate-300/80 mt-1">Free delivery across orders above ₹499.</p>
-            </div>
-          </div>
-
-          <div class="glass-card spotlight-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="glass-icon-badge w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-violet-300">
-              <i class="fa-solid fa-shield-halved"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">Authentic Editions</h3>
-              <p class="text-xs sm:text-sm text-slate-300/80 mt-1">Freshly printed originals from verified houses.</p>
-            </div>
-          </div>
-
-          <div class="glass-card spotlight-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="glass-icon-badge w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-emerald-300">
-              <i class="fa-solid fa-rotate-left"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">Easy 10-Day Returns</h3>
-              <p class="text-xs sm:text-sm text-slate-300/80 mt-1">Hassle-free doorstep pickup and replacements.</p>
-            </div>
-          </div>
-
-          <div class="glass-card spotlight-card rounded-2xl p-5 flex items-start gap-4">
-            <div class="glass-icon-badge w-11 h-11 rounded-xl flex items-center justify-center shrink-0 text-amber-300">
-              <i class="fa-solid fa-bookmark"></i>
-            </div>
-            <div>
-              <h3 class="font-semibold text-white text-sm sm:text-base">Reader Rewards</h3>
-              <p class="text-xs sm:text-sm text-slate-300/80 mt-1">Save favorites and earn credits on every order.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Shop By Categories -->
-      <section id="categories" class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="glass-panel rounded-[2rem] p-6 sm:p-8 lg:p-10 relative overflow-hidden">
-          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-7 fade-in">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Explore Genres</span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Shop By Categories</h2>
-            </div>
-
-            <!-- Desktop Arrow Controls -->
-            <div class="hidden md:flex items-center gap-2.5">
-              <button
-                id="prev"
-                type="button"
-                aria-label="Previous category"
-                class="glass-icon-btn w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-              >
-                <i class="fa-solid fa-arrow-left text-sm"></i>
-              </button>
-              <button
-                id="next"
-                type="button"
-                aria-label="Next category"
-                class="glass-icon-btn w-11 h-11 rounded-full flex items-center justify-center cursor-pointer"
-              >
-                <i class="fa-solid fa-arrow-right text-sm"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Desktop Infinite Carousel -->
-          <div class="hidden md:block relative overflow-hidden carousel-mask fade-in">
-            <div id="cardSlider" class="flex">
-              <!-- Card 1 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/sci-fi.jpg"
-                      alt="Sci-Fi Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Sci-Fi
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Sci-Fi</h3>
-                      <button
-                        type="button"
-                        data-category-jump="mindset"
-                        data-category-label="Sci-Fi"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Explore futuristic worlds, space odysseys, and bold technologies.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 2 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/his pretty burden.jpg"
-                      alt="Romance Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Romance
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Romance</h3>
-                      <button
-                        type="button"
-                        data-category-jump="romance"
-                        data-category-label="Romance"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Heartfelt love stories and unforgettable slow-burn moments.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 3 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/mystery book.jpg"
-                      alt="Mystery Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Mystery
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Mystery</h3>
-                      <button
-                        type="button"
-                        data-category-jump="all"
-                        data-category-label="Mystery"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Unravel buried secrets, sharp clues, and hidden truths.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 4 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/thriller.jpg"
-                      alt="Thriller Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Thriller
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Thriller</h3>
-                      <button
-                        type="button"
-                        data-category-jump="mindset"
-                        data-category-label="Thriller"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Page-turning suspense built to keep you guessing until dawn.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 5 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/fantasy.jpg"
-                      alt="Fantasy Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Fantasy
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Fantasy</h3>
-                      <button
-                        type="button"
-                        data-category-jump="all"
-                        data-category-label="Fantasy"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Step into mythical realms, ancient magic, and epic quests.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 6 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/mystery book.jpg"
-                      alt="Horror Books"
-                      class="w-full h-56 rounded-xl object-cover brightness-75 contrast-125"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Horror
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Horror</h3>
-                      <button
-                        type="button"
-                        data-category-jump="all"
-                        data-category-label="Horror"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Spine-chilling tales crafted to linger after the last page.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 7 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/trading.jpg"
-                      alt="Trading and Finance Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Finance
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Trading</h3>
-                      <button
-                        type="button"
-                        data-category-jump="business"
-                        data-category-label="Trading"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Master markets, smart investing, and sharp financial strategy.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 8 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/comics.webp"
-                      alt="Comics and Graphic Novels"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Graphic
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Comics</h3>
-                      <button
-                        type="button"
-                        data-category-jump="all"
-                        data-category-label="Comics"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Vibrant illustrated worlds, cult classics, and bold storytelling.
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Card 9 -->
-              <div class="category w-1/3 shrink-0 px-2.5">
-                <div class="glass-card spotlight-card rounded-2xl overflow-hidden h-full flex flex-col">
-                  <div class="relative p-3 pb-0">
-                    <img
-                      src="assets/self-help.jpg"
-                      alt="Self-Help Books"
-                      class="w-full h-56 rounded-xl object-cover"
-                    />
-                    <span class="glass-badge text-[11px] font-medium px-2.5 py-1 rounded-full absolute top-5 left-5">
-                      Growth
-                    </span>
-                  </div>
-                  <div class="p-4 flex-1 flex flex-col">
-                    <div class="flex items-center justify-between gap-2 mb-1.5">
-                      <h3 class="text-lg font-semibold text-white">Self-Help</h3>
-                      <button
-                        type="button"
-                        data-category-jump="self-help"
-                        data-category-label="Self-Help"
-                        class="glass-btn px-3.5 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-                      >
-                        View Now
-                      </button>
-                    </div>
-                    <p class="text-sm text-slate-300/85 line-clamp-2">
-                      Practical guides for lasting habits, focus, and personal clarity.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Mobile Categories Grid -->
-          <div class="grid grid-cols-2 gap-4 md:hidden fade-in">
-            <div class="glass-card rounded-2xl p-3 flex flex-col items-center text-center">
-              <img
-                src="assets/mystery book.jpg"
-                alt="Mystery Books"
-                class="w-28 h-28 rounded-full object-cover ring-2 ring-white/25"
-              />
-              <p class="font-semibold text-sm text-white mt-3">Mystery</p>
-              <button
-                type="button"
-                data-category-jump="all"
-                data-category-label="Mystery"
-                class="glass-btn mt-2.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              >
-                Explore
-              </button>
-            </div>
-
-            <div class="glass-card rounded-2xl p-3 flex flex-col items-center text-center">
-              <img
-                src="assets/self-help.jpg"
-                alt="Self-Help Books"
-                class="w-28 h-28 rounded-full object-cover ring-2 ring-white/25"
-              />
-              <p class="font-semibold text-sm text-white mt-3">Self-Help</p>
-              <button
-                type="button"
-                data-category-jump="self-help"
-                data-category-label="Self-Help"
-                class="glass-btn mt-2.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              >
-                Explore
-              </button>
-            </div>
-
-            <div class="glass-card rounded-2xl p-3 flex flex-col items-center text-center">
-              <img
-                src="assets/biography.webp"
-                alt="Biography Books"
-                class="w-28 h-28 rounded-full object-cover ring-2 ring-white/25"
-              />
-              <p class="font-semibold text-sm text-white mt-3">Biography</p>
-              <button
-                type="button"
-                data-category-jump="business"
-                data-category-label="Biography"
-                class="glass-btn mt-2.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              >
-                Explore
-              </button>
-            </div>
-
-            <div class="glass-card rounded-2xl p-3 flex flex-col items-center text-center">
-              <img
-                src="assets/dark psychology.jpg"
-                alt="Dark Psychology Books"
-                class="w-28 h-28 rounded-full object-cover ring-2 ring-white/25"
-              />
-              <p class="font-semibold text-sm text-white mt-3">Psychology</p>
-              <button
-                type="button"
-                data-category-jump="mindset"
-                data-category-label="Dark Psychology"
-                class="glass-btn mt-2.5 px-4 py-1.5 rounded-full text-xs font-semibold cursor-pointer"
-              >
-                Explore
-              </button>
-            </div>
-
-            <div class="col-span-2 flex justify-center mt-1">
-              <a
-                href="#books"
-                class="glass-btn-primary px-6 py-2.5 rounded-full text-sm font-semibold"
-              >
-                View All Books
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Featured Books Section -->
-      <section id="books" class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="glass-panel rounded-[2rem] p-5 sm:p-8 lg:p-10">
-          <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-7 fade-in">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Reader Favorites</span>
-              <div class="flex items-baseline gap-3 mt-1">
-                <h2 class="text-2xl sm:text-3xl font-bold text-white">Featured Books</h2>
-                <span id="books-count" class="text-xs sm:text-sm text-slate-300/80">12 titles</span>
-              </div>
-            </div>
-
-            <!-- Category Filter Chips -->
-            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
-              <button type="button" class="filter-chip is-active shrink-0" data-filter="all">All</button>
-              <button type="button" class="filter-chip shrink-0" data-filter="self-help">Self-Help</button>
-              <button type="button" class="filter-chip shrink-0" data-filter="mindset">Mindset</button>
-              <button type="button" class="filter-chip shrink-0" data-filter="business">Business</button>
-              <button type="button" class="filter-chip shrink-0" data-filter="romance">Romance</button>
-              <button type="button" class="filter-chip shrink-0" data-filter="saved">
-                <i class="fa-solid fa-heart text-[10px] mr-1 text-rose-300"></i>Saved
-              </button>
-            </div>
-          </div>
-
-          <!-- Books Grid -->
-          <div
-            id="books-grid"
-            class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5 fade-in"
-          >
-            <!-- Book 1 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-1"
-              data-title="The Art of Being Alone"
-              data-category="self-help"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/theartofbeingalone.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/theartofbeingalone.jpg"
-                    alt="The Art of Being Alone"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save The Art of Being Alone"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Self-Help</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="The Art of Being Alone">
-                  The Art of Being Alone
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.5</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
+                  <!-- Arrows -->
                   <button
+                    id="hero-prev"
                     type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
+                    aria-label="Previous bundle"
+                    class="icon-circle absolute left-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full"
                   >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
+                    <i class="fa-solid fa-chevron-left text-[10px]"></i>
+                  </button>
+                  <button
+                    id="hero-next"
+                    type="button"
+                    aria-label="Next bundle"
+                    class="icon-circle absolute right-2 top-1/2 flex h-8 w-8 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full"
+                  >
+                    <i class="fa-solid fa-chevron-right text-[10px]"></i>
                   </button>
                 </div>
-              </div>
-            </article>
 
-            <!-- Book 2 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-2"
-              data-title="The Subtle Art of Not Giving a F*ck"
-              data-category="mindset"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/the subtle art of not giving a f.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/the subtle art of not giving a f.jpg"
-                    alt="The Subtle Art of Not Giving a F*ck"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save The Subtle Art of Not Giving a F*ck"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Mindset</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="The Subtle Art of Not Giving a F*ck">
-                  The Subtle Art of Not Giving a F*ck
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.6 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star-half-stroke"></i>
-                  <span class="text-slate-300/80 ml-1">4.6</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
+                <!-- Pill Indicators -->
+                <div class="relative z-10 mt-3.5 flex items-center justify-center gap-2">
+                  <button type="button" aria-label="Bundle 1" class="dot is-active"></button>
+                  <button type="button" aria-label="Bundle 2" class="dot"></button>
+                  <button type="button" aria-label="Bundle 3" class="dot"></button>
                 </div>
               </div>
-            </article>
-
-            <!-- Book 3 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-3"
-              data-title="Zero to One"
-              data-category="business"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/zero to one.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/zero to one.jpg"
-                    alt="Zero to One"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Zero to One"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Business</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Zero to One">
-                  Zero to One
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.8 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span class="text-slate-300/80 ml-1">4.8</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 4 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-4"
-              data-title="His Pretty Burden"
-              data-category="romance"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/his pretty burden.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/his pretty burden.jpg"
-                    alt="His Pretty Burden"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save His Pretty Burden"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Romance</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="His Pretty Burden">
-                  His Pretty Burden
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.4 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.4</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 5 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-5"
-              data-title="Eat That Frog"
-              data-category="self-help"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/eat that frog.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/eat that frog.jpg"
-                    alt="Eat That Frog"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Eat That Frog"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Self-Help</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Eat That Frog">
-                  Eat That Frog
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.7 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star-half-stroke"></i>
-                  <span class="text-slate-300/80 ml-1">4.7</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 6 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-6"
-              data-title="Dark Psychology"
-              data-category="mindset"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/dark psychology.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/dark psychology.jpg"
-                    alt="Dark Psychology"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Dark Psychology"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Mindset</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Dark Psychology">
-                  Dark Psychology
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.3 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.3</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 7 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-7"
-              data-title="Master of Motivation"
-              data-category="mindset"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/master your motivation.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/master your motivation.jpg"
-                    alt="Master of Motivation"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Master of Motivation"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Mindset</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Master of Motivation">
-                  Master of Motivation
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.5 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.5</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 8 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-8"
-              data-title="Master Your Beliefs"
-              data-category="self-help"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/master your beliefs.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/master your beliefs.jpg"
-                    alt="Master Your Beliefs"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Master Your Beliefs"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Self-Help</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Master Your Beliefs">
-                  Master Your Beliefs
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.4 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.4</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 9 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-9"
-              data-title="Attitude is Everything"
-              data-category="mindset"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/attitude is everything.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/attitude is everything.jpg"
-                    alt="Attitude is Everything"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Attitude is Everything"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Mindset</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Attitude is Everything">
-                  Attitude is Everything
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.7 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star-half-stroke"></i>
-                  <span class="text-slate-300/80 ml-1">4.7</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 10 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-10"
-              data-title="Atomic Habits"
-              data-category="self-help"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/atomic habit.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/atomic habit.jpg"
-                    alt="Atomic Habits"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Atomic Habits"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Self-Help</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Atomic Habits">
-                  Atomic Habits
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.9 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span class="text-slate-300/80 ml-1">4.9</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 11 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-11"
-              data-title="Thank You For Leaving"
-              data-category="romance"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/thank you for leaving.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/thank you for leaving.jpg"
-                    alt="Thank You For Leaving"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Thank You For Leaving"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Romance</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Thank You For Leaving">
-                  Thank You For Leaving
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.5 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-regular fa-star text-slate-400"></i>
-                  <span class="text-slate-300/80 ml-1">4.5</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-
-            <!-- Book 12 -->
-            <article
-              class="book-card glass-card spotlight-card rounded-2xl overflow-hidden flex flex-col"
-              data-id="book-12"
-              data-title="Master of Motivation (Hardcover)"
-              data-category="mindset"
-              data-price="199"
-              data-mrp="249"
-              data-image="assets/master your motivation.jpg"
-            >
-              <div class="relative p-2.5 sm:p-3 pb-0">
-                <div class="aspect-[3/4] rounded-xl overflow-hidden bg-slate-900/40">
-                  <img
-                    src="assets/master your motivation.jpg"
-                    alt="Master of Motivation Hardcover"
-                    class="w-full h-full object-cover book-cover"
-                  />
-                </div>
-                <span class="glass-discount-badge absolute top-4 left-4 sm:top-5 sm:left-5">-20%</span>
-                <button
-                  type="button"
-                  aria-label="Save Master of Motivation Hardcover"
-                  class="wishlist-toggle-btn glass-icon-btn absolute top-4 right-4 sm:top-5 sm:right-5 w-8 h-8 rounded-full flex items-center justify-center cursor-pointer"
-                >
-                  <i class="fa-regular fa-heart text-xs"></i>
-                </button>
-              </div>
-              <div class="p-3 sm:p-4 flex flex-col flex-1">
-                <span class="text-[10px] uppercase tracking-wider text-sky-300/90 font-semibold">Hardcover</span>
-                <h3 class="text-sm sm:text-base font-semibold text-white mt-0.5 truncate" title="Master of Motivation (Hardcover)">
-                  Master of Motivation (Hardcover)
-                </h3>
-                <div class="flex items-center gap-1 text-amber-300 text-xs mt-1.5" aria-label="Rated 4.6 out of 5">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star-half-stroke"></i>
-                  <span class="text-slate-300/80 ml-1">4.6</span>
-                </div>
-                <div class="mt-auto pt-3">
-                  <div class="flex items-baseline gap-2 mb-3">
-                    <span class="text-base sm:text-lg font-bold text-white">₹199</span>
-                    <span class="text-xs sm:text-sm text-rose-300/80 line-through">₹249</span>
-                  </div>
-                  <button
-                    type="button"
-                    class="add-to-cart-btn glass-btn w-full py-2.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer"
-                  >
-                    <i class="fa-solid fa-bag-shopping text-xs"></i>
-                    Add to Cart
-                  </button>
-                </div>
-              </div>
-            </article>
-          </div>
-
-          <!-- Empty State -->
-          <div id="books-empty" class="hidden py-14 text-center">
-            <div class="glass-icon-badge w-14 h-14 rounded-2xl flex items-center justify-center mx-auto mb-4 text-sky-300">
-              <i class="fa-solid fa-book-open text-xl"></i>
-            </div>
-            <h3 class="text-lg font-semibold text-white">No matching books found</h3>
-            <p class="text-sm text-slate-300/80 mt-1">Try a different keyword or switch category filters.</p>
-            <button
-              id="reset-filters-btn"
-              type="button"
-              class="glass-btn-primary mt-5 px-6 py-2.5 rounded-full text-sm font-semibold cursor-pointer"
-            >
-              Show All Books
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- Favorite Authors Section -->
-      <section id="authors" class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="glass-panel rounded-[2rem] p-6 sm:p-8 lg:p-10">
-          <div class="text-center mb-8 fade-in">
-            <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Voices Behind The Pages</span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Favorite Authors</h2>
-          </div>
-
-          <div
-            id="authorSlider"
-            class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-3.5 sm:gap-4 fade-in"
-          >
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/ankur warikoo.jpg"
-                  alt="Ankur Warikoo"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Ankur Warikoo</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Self-Growth</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/brian tracy.jpg"
-                  alt="Brian Tracy"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Brian Tracy</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Productivity</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/Francesc-Miralles.webp"
-                  alt="Francesc Miralles"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Francesc Miralles</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Philosophy</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/Hector-Garcia.webp"
-                  alt="Héctor García"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Héctor García</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Lifestyle</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/mayur kalbag.jpeg"
-                  alt="Mayur Kalbag"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Mayur Kalbag</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Mindset</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/robert kiyosaki.jpg"
-                  alt="Robert Kiyosaki"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Robert Kiyosaki</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Finance</span>
-            </div>
-
-            <div class="glass-card spotlight-card rounded-2xl p-4 flex flex-col items-center text-center group col-span-2 sm:col-span-1">
-              <div class="author-ring rounded-full p-1">
-                <img
-                  src="assets/pierre alex jeanty.jpeg"
-                  alt="Pierre Alex Jeanty"
-                  class="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transition-transform duration-300 group-hover:scale-105"
-                />
-              </div>
-              <p class="font-semibold text-sm text-white mt-3">Pierre Alex Jeanty</p>
-              <span class="text-[11px] text-slate-300/75 mt-0.5">Romance & Poetry</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Track Your Order Section -->
-      <section id="ordertrack" class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="glass-panel spotlight-card rounded-[2rem] p-6 sm:p-8 lg:p-10 fade-in">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-            <div>
-              <span class="text-xs font-semibold uppercase tracking-[0.2em] text-sky-300">Live Dispatch</span>
-              <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Track Your Order</h2>
-              <p class="text-sm text-slate-300/80 mt-1.5">
-                Enter your order ID to preview shipment progress. Try <code class="px-1.5 py-0.5 rounded bg-white/10 text-sky-200 text-xs">BR-2026-841</code>.
-              </p>
-            </div>
-
-            <form id="order-track-form" class="flex flex-col sm:flex-row gap-2.5 w-full lg:w-auto lg:min-w-[420px]">
-              <input
-                id="order-id-input"
-                type="text"
-                placeholder="Order ID (e.g. BR-2026-841)"
-                aria-label="Order ID"
-                class="glass-input flex-1 rounded-full px-5 py-3 text-sm text-white placeholder-slate-300/70"
-              />
-              <button
-                type="submit"
-                class="glass-btn-primary px-6 py-3 rounded-full text-sm font-semibold whitespace-nowrap cursor-pointer"
-              >
-                Track Package
-              </button>
-            </form>
-          </div>
-
-          <!-- Interactive Result Timeline -->
-          <div id="order-track-result" class="hidden mt-7 pt-6 border-t border-white/15">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
-              <p class="text-sm text-slate-200">
-                Order <strong id="order-display-id" class="text-white">BR-2026-841</strong>
-              </p>
-              <span class="glass-badge text-xs font-semibold px-3 py-1 rounded-full text-emerald-200">
-                <i class="fa-solid fa-circle text-[7px] mr-1.5 text-emerald-400"></i>In Transit • Est. 2 Days
-              </span>
-            </div>
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-              <div class="glass-stat rounded-2xl p-3.5 border-sky-400/40">
-                <i class="fa-solid fa-check-circle text-emerald-400 text-sm"></i>
-                <p class="font-semibold text-sm text-white mt-2">Confirmed</p>
-                <p class="text-xs text-slate-300/75">Order verified</p>
-              </div>
-              <div class="glass-stat rounded-2xl p-3.5 border-sky-400/40">
-                <i class="fa-solid fa-box text-emerald-400 text-sm"></i>
-                <p class="font-semibold text-sm text-white mt-2">Packed</p>
-                <p class="text-xs text-slate-300/75">Left warehouse</p>
-              </div>
-              <div class="glass-stat rounded-2xl p-3.5 border-sky-400/50">
-                <i class="fa-solid fa-truck-fast text-sky-300 text-sm"></i>
-                <p class="font-semibold text-sm text-white mt-2">In Transit</p>
-                <p class="text-xs text-slate-300/75">Hub facility</p>
-              </div>
-              <div class="glass-stat rounded-2xl p-3.5 opacity-60">
-                <i class="fa-regular fa-house text-slate-300 text-sm"></i>
-                <p class="font-semibold text-sm text-white mt-2">Delivered</p>
-                <p class="text-xs text-slate-300/75">Pending arrival</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Newsletter Section -->
-      <section class="max-w-[1400px] mx-auto px-3 sm:px-5 mb-8">
-        <div class="glass-panel spotlight-card rounded-[2rem] p-7 sm:p-12 text-center relative overflow-hidden fade-in">
-          <div class="newsletter-glow" aria-hidden="true"></div>
-          <div class="relative z-10 max-w-xl mx-auto">
-            <span class="glass-badge text-xs font-semibold px-3.5 py-1 rounded-full text-sky-200 inline-block mb-4">
-              Weekly Reading Drops
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold text-white">
-              Subscribe to Our Newsletter
-            </h2>
-            <p class="text-sm sm:text-base text-slate-300/85 mt-2.5">
-              Fresh recommendations, limited bundle discounts, and author notes—never spam.
-            </p>
-
-            <form
-              id="newsletter-form"
-              class="mt-7 glass-inner-pill rounded-2xl sm:rounded-full p-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-2"
-            >
-              <input
-                id="newsletter-email"
-                type="email"
-                required
-                placeholder="Enter your email address..."
-                aria-label="Email address"
-                class="flex-1 bg-transparent px-4 py-2.5 text-sm text-white placeholder-slate-300/75 focus:outline-none text-center sm:text-left"
-              />
-              <button
-                type="submit"
-                class="glass-btn-primary px-7 py-2.5 rounded-xl sm:rounded-full text-sm font-semibold cursor-pointer shrink-0"
-              >
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <!-- Footer -->
-    <footer id="contact" class="relative z-10 max-w-[1400px] w-full mx-auto px-3 sm:px-5 pb-6">
-      <div class="glass-panel rounded-[2rem] p-6 sm:p-10">
-        <section class="grid grid-cols-2 md:grid-cols-4 gap-8 fade-in">
-          <!-- Branches -->
-          <div class="flex flex-col gap-2.5">
-            <h3 class="font-semibold text-base sm:text-lg text-white mb-1">Our Branches</h3>
-            <a href="#contact" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> India
-            </a>
-            <a href="#contact" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> Japan
-            </a>
-            <a href="#contact" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> France
-            </a>
-            <a href="#contact" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> Russia
-            </a>
-            <a href="#contact" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> USA
-            </a>
-          </div>
-
-          <!-- Quick Links -->
-          <div class="flex flex-col gap-2.5">
-            <h3 class="font-semibold text-base sm:text-lg text-white mb-1">Quick Links</h3>
-            <a href="#home" class="footer-link text-sm text-slate-300/85 hover:text-white">Home</a>
-            <a href="#about" class="footer-link text-sm text-slate-300/85 hover:text-white">About Us</a>
-            <a href="#authors" class="footer-link text-sm text-slate-300/85 hover:text-white">Authors</a>
-            <a href="#books" class="footer-link text-sm text-slate-300/85 hover:text-white">Featured Books</a>
-            <a href="#ordertrack" class="footer-link text-sm text-slate-300/85 hover:text-white">Track Order</a>
-          </div>
-
-          <!-- Contact Info -->
-          <div class="flex flex-col gap-2.5 col-span-2 sm:col-span-1">
-            <h3 class="font-semibold text-base sm:text-lg text-white mb-1">Contact Info</h3>
-            <a href="tel:+1234567890" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2.5">
-              <i class="fas fa-phone text-xs text-sky-300"></i> +123-456-7890
-            </a>
-            <a href="tel:+1112223333" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2.5">
-              <i class="fas fa-phone text-xs text-sky-300"></i> +111-222-3333
-            </a>
-            <a href="mailto:bookslibrary@gmail.com" class="footer-link text-sm text-slate-300/85 hover:text-white inline-flex items-center gap-2.5 break-all">
-              <i class="fas fa-envelope text-xs text-sky-300"></i> bookslibrary@gmail.com
-            </a>
-            <span class="text-sm text-slate-300/85 inline-flex items-center gap-2.5">
-              <i class="fas fa-map-marker-alt text-xs text-sky-300"></i> Delhi, India - 110032
-            </span>
-          </div>
-
-          <!-- Follow Us -->
-          <div class="flex flex-col gap-2.5 col-span-2 sm:col-span-1">
-            <h3 class="font-semibold text-base sm:text-lg text-white mb-1">Follow Us</h3>
-            <div class="flex flex-wrap gap-2.5 mt-1">
-              <a href="#contact" aria-label="Facebook" class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center">
-                <i class="fab fa-facebook-f text-sm"></i>
-              </a>
-              <a href="#contact" aria-label="Twitter" class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center">
-                <i class="fab fa-twitter text-sm"></i>
-              </a>
-              <a href="#contact" aria-label="Instagram" class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center">
-                <i class="fab fa-instagram text-sm"></i>
-              </a>
-              <a href="#contact" aria-label="LinkedIn" class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center">
-                <i class="fab fa-linkedin-in text-sm"></i>
-              </a>
-              <a href="#contact" aria-label="Pinterest" class="glass-icon-btn w-10 h-10 rounded-full flex items-center justify-center">
-                <i class="fab fa-pinterest-p text-sm"></i>
-              </a>
             </div>
           </div>
         </section>
 
-        <div class="mt-8 pt-6 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-300/75">
-          <p>© 2026 Boundless Reads. All rights reserved.</p>
-          <p>Designed with frosted glass aesthetics.</p>
-        </div>
-      </div>
-    </footer>
+        <!-- Compact Value Props Strip (Portfolio Pillar Style) -->
+        <section id="about" class="py-6 sm:py-8">
+          <div class="mx-auto grid max-w-7xl grid-cols-2 gap-3 px-5 sm:px-8 lg:grid-cols-4 fade-in">
+            <div class="flex items-center gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3.5 backdrop-blur-md transition hover:border-[var(--accent-primary)]">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#7C5CFF] to-[#3B82F6] text-white shadow-sm">
+                <i class="fa-solid fa-truck-fast text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">Fast Delivery</h3>
+                <p class="truncate font-mono text-[10px] text-[var(--text-secondary)]">Free above ₹499</p>
+              </div>
+            </div>
 
-    <!-- Mobile Navigation Drawer -->
-    <div id="mobile-nav-container" class="drawer-overlay lg:hidden" aria-hidden="true">
-      <div id="mobile-nav" class="glass-drawer right-drawer p-6 flex flex-col">
-        <div class="flex items-center justify-between mb-6">
-          <span class="font-display font-bold text-lg text-white">Boundless Reads</span>
-          <button
-            id="nav-close-btn"
-            type="button"
-            aria-label="Close menu"
-            class="glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3.5 backdrop-blur-md transition hover:border-[var(--accent-primary)]">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#3B82F6] to-[#6D8FF1] text-white shadow-sm">
+                <i class="fa-solid fa-shield-halved text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">Original Prints</h3>
+                <p class="truncate font-mono text-[10px] text-[var(--text-secondary)]">Verified editions</p>
+              </div>
+            </div>
 
-        <!-- Mobile Search -->
-        <div class="relative mb-6">
-          <i class="fa-solid fa-magnifying-glass text-xs text-slate-300/80 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-          <input
-            id="mobile-search-input"
-            type="text"
-            placeholder="Search books..."
-            class="glass-input w-full rounded-full pl-9 pr-4 py-2.5 text-sm text-white placeholder-slate-300/70"
-          />
-        </div>
+            <div class="flex items-center gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3.5 backdrop-blur-md transition hover:border-[var(--accent-primary)]">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#A78BFA] to-[#7C5CFF] text-white shadow-sm">
+                <i class="fa-solid fa-rotate-left text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">10-Day Returns</h3>
+                <p class="truncate font-mono text-[10px] text-[var(--text-secondary)]">Easy doorstep pickup</p>
+              </div>
+            </div>
 
-        <ul class="flex flex-col gap-2 text-base font-medium">
-          <li><a href="#home" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Home</a></li>
-          <li><a href="#about" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">About</a></li>
-          <li><a href="#categories" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Categories</a></li>
-          <li><a href="#books" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Featured Books</a></li>
-          <li><a href="#authors" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Authors</a></li>
-          <li><a href="#ordertrack" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Track Your Order</a></li>
-          <li><a href="#contact" class="mobile-nav-link block px-4 py-2.5 rounded-xl hover:bg-white/10 transition">Contact</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <!-- Slide-Over Glass Cart Drawer -->
-    <div id="cart-drawer-container" class="drawer-overlay" aria-hidden="true">
-      <div id="cart-drawer" class="glass-drawer right-drawer p-6 flex flex-col">
-        <div class="flex items-center justify-between pb-4 border-b border-white/15">
-          <div class="flex items-center gap-2.5">
-            <i class="fa-solid fa-bag-shopping text-sky-300"></i>
-            <h2 class="font-bold text-lg text-white">Your Bag</h2>
-          </div>
-          <button
-            id="cart-close-btn"
-            type="button"
-            aria-label="Close cart"
-            class="glass-icon-btn w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
-          >
-            <i class="fa-solid fa-xmark"></i>
-          </button>
-        </div>
-
-        <div id="cart-items" class="flex-1 overflow-y-auto py-4 flex flex-col gap-3"></div>
-
-        <div class="pt-4 border-t border-white/15">
-          <div class="flex items-center justify-between text-sm text-slate-300 mb-1.5">
-            <span>You Save</span>
-            <span id="cart-savings" class="text-emerald-300 font-semibold">₹0</span>
-          </div>
-          <div class="flex items-center justify-between text-lg font-bold text-white mb-4">
-            <span>Subtotal</span>
-            <span id="cart-subtotal">₹0</span>
-          </div>
-          <button
-            id="cart-checkout-btn"
-            type="button"
-            class="glass-btn-primary w-full py-3 rounded-full font-semibold text-sm cursor-pointer mb-2"
-          >
-            Proceed to Checkout
-          </button>
-          <button
-            id="cart-clear-btn"
-            type="button"
-            class="glass-btn w-full py-2.5 rounded-full font-medium text-xs text-slate-300 hover:text-white cursor-pointer"
-          >
-            Clear Bag
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Glass Login / Sign Up Modal -->
-    <div id="login-modal" class="login-form-container" aria-hidden="true">
-      <div class="glass-modal relative w-full max-w-md rounded-[2rem] p-7 sm:p-8 mx-4">
-        <button
-          id="close-login-btn"
-          type="button"
-          aria-label="Close sign in dialog"
-          class="glass-icon-btn absolute top-5 right-5 w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"
-        >
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-
-        <div class="mb-6">
-          <h2 id="auth-title" class="text-2xl sm:text-3xl font-bold text-white">Welcome Back</h2>
-          <p id="auth-subtitle" class="text-sm text-slate-300/80 mt-1">Sign in to sync your saved shelf and orders.</p>
-        </div>
-
-        <!-- Tabs -->
-        <div class="grid grid-cols-2 gap-1 glass-inner-pill rounded-full p-1 mb-6 text-xs font-semibold">
-          <button type="button" class="auth-tab is-active py-2 rounded-full cursor-pointer" data-mode="signin">
-            Sign In
-          </button>
-          <button type="button" class="auth-tab py-2 rounded-full cursor-pointer" data-mode="signup">
-            Create Account
-          </button>
-        </div>
-
-        <form id="auth-form" class="flex flex-col gap-4">
-          <div id="auth-name-group" class="hidden flex-col gap-1.5">
-            <label for="auth-name" class="text-xs font-semibold text-slate-200">Full Name</label>
-            <input
-              id="auth-name"
-              type="text"
-              placeholder="Enter your name"
-              class="glass-input rounded-xl px-4 py-3 text-sm text-white placeholder-slate-300/60"
-            />
-          </div>
-
-          <div class="flex flex-col gap-1.5">
-            <label for="auth-email" class="text-xs font-semibold text-slate-200">Email Address</label>
-            <input
-              id="auth-email"
-              type="email"
-              required
-              placeholder="you@example.com"
-              class="glass-input rounded-xl px-4 py-3 text-sm text-white placeholder-slate-300/60"
-            />
-          </div>
-
-          <div id="auth-password-group" class="flex flex-col gap-1.5">
-            <label for="auth-password" class="text-xs font-semibold text-slate-200">Password</label>
-            <div class="relative">
-              <input
-                id="auth-password"
-                type="password"
-                required
-                placeholder="Enter your password"
-                class="glass-input w-full rounded-xl pl-4 pr-10 py-3 text-sm text-white placeholder-slate-300/60"
-              />
-              <button
-                id="toggle-password"
-                type="button"
-                aria-label="Toggle password visibility"
-                class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-300 hover:text-white text-xs cursor-pointer"
-              >
-                <i class="fa-regular fa-eye"></i>
-              </button>
+            <div class="flex items-center gap-3 rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-3.5 backdrop-blur-md transition hover:border-[var(--accent-primary)]">
+              <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-[#315FDA] to-[#7C5CFF] text-white shadow-sm">
+                <i class="fa-solid fa-bookmark text-xs"></i>
+              </div>
+              <div class="min-w-0">
+                <h3 class="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">Saved Shelf</h3>
+                <p class="truncate font-mono text-[10px] text-[var(--text-secondary)]">Synced locally</p>
+              </div>
             </div>
           </div>
+        </section>
 
-          <div id="auth-remember-group" class="flex items-center justify-between text-xs text-slate-300">
-            <label for="remember-me" class="inline-flex items-center gap-2 cursor-pointer">
-              <input type="checkbox" id="remember-me" class="accent-sky-400 rounded" />
-              <span>Remember me</span>
-            </label>
-            <button type="button" id="forgot-password-btn" class="text-sky-300 hover:text-sky-200 font-medium cursor-pointer">
-              Forgot Password?
-            </button>
+        <!-- Categories: Compact 3D Coverflow Slider (Matches Portfolio) -->
+        <section id="categories" class="overflow-x-clip py-14 sm:py-20">
+          <div class="mx-auto max-w-7xl px-5 sm:px-8">
+            <div class="fade-in flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+              <div>
+                <span class="font-mono text-xs font-medium tracking-[0.18em] text-[var(--accent-primary)]">
+                  EXPLORE GENRES
+                </span>
+                <h2 class="mt-2 text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
+                  Shop by category.
+                </h2>
+              </div>
+
+              <div class="flex items-center gap-3">
+                <span id="cat-counter" class="font-mono text-xs text-[var(--text-secondary)]">
+                  01 / 09
+                </span>
+                <div class="flex items-center gap-2">
+                  <button
+                    id="cat-prev"
+                    type="button"
+                    aria-label="Previous category"
+                    class="icon-circle flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
+                  >
+                    <i class="fa-solid fa-chevron-left text-xs"></i>
+                  </button>
+                  <button
+                    id="cat-next"
+                    type="button"
+                    aria-label="Next category"
+                    class="icon-circle flex h-9 w-9 cursor-pointer items-center justify-center rounded-full"
+                  >
+                    <i class="fa-solid fa-chevron-right text-xs"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3D Coverflow Stage (Compact Cards) -->
+            <div
+              id="cat-coverflow"
+              tabindex="0"
+              role="region"
+              aria-label="Book Categories 3D Carousel"
+              class="fade-in relative mt-8 h-[285px] select-none outline-none sm:h-[300px]"
+              style="perspective: 1100px; touch-action: pan-y;"
+            >
+              <div class="relative flex h-full w-full items-center justify-center">
+                <!-- 1 -->
+                <article class="coverflow-card" data-index="0">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/sci-fi.jpg" alt="Sci-Fi" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">01 · Sci-Fi</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Sci-Fi</h3>
+                      <button type="button" data-category-jump="mindset" data-category-label="Sci-Fi" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Futuristic worlds, space odysseys, and bold tech.</p>
+                  </div>
+                </article>
+
+                <!-- 2 -->
+                <article class="coverflow-card" data-index="1">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/his pretty burden.jpg" alt="Romance" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">02 · Romance</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Romance</h3>
+                      <button type="button" data-category-jump="romance" data-category-label="Romance" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Heartfelt love stories and slow-burn drama.</p>
+                  </div>
+                </article>
+
+                <!-- 3 -->
+                <article class="coverflow-card" data-index="2">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/mystery book.jpg" alt="Mystery" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">03 · Mystery</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Mystery</h3>
+                      <button type="button" data-category-jump="all" data-category-label="Mystery" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Buried secrets, clever clues, and hidden truths.</p>
+                  </div>
+                </article>
+
+                <!-- 4 -->
+                <article class="coverflow-card" data-index="3">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/thriller.jpg" alt="Thriller" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">04 · Thriller</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Thriller</h3>
+                      <button type="button" data-category-jump="mindset" data-category-label="Thriller" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Fast-paced suspense that keeps you guessing.</p>
+                  </div>
+                </article>
+
+                <!-- 5 -->
+                <article class="coverflow-card" data-index="4">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/fantasy.jpg" alt="Fantasy" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">05 · Fantasy</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Fantasy</h3>
+                      <button type="button" data-category-jump="all" data-category-label="Fantasy" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Mythical realms, ancient magic, and epic quests.</p>
+                  </div>
+                </article>
+
+                <!-- 6 -->
+                <article class="coverflow-card" data-index="5">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/dark psychology.jpg" alt="Psychology" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">06 · Psychology</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Psychology</h3>
+                      <button type="button" data-category-jump="mindset" data-category-label="Psychology" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Human behavior, persuasion, and sharp mindset shifts.</p>
+                  </div>
+                </article>
+
+                <!-- 7 -->
+                <article class="coverflow-card" data-index="6">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/trading.jpg" alt="Trading & Finance" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">07 · Finance</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Trading</h3>
+                      <button type="button" data-category-jump="business" data-category-label="Trading" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Markets, investing strategy, and financial clarity.</p>
+                  </div>
+                </article>
+
+                <!-- 8 -->
+                <article class="coverflow-card" data-index="7">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/comics.webp" alt="Comics" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">08 · Graphic</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Comics</h3>
+                      <button type="button" data-category-jump="all" data-category-label="Comics" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Illustrated classics and vibrant graphic stories.</p>
+                  </div>
+                </article>
+
+                <!-- 9 -->
+                <article class="coverflow-card" data-index="8">
+                  <div class="relative p-2.5 pb-0">
+                    <img src="assets/self-help.jpg" alt="Self-Help" class="h-32 w-full rounded-xl object-cover" draggable="false" />
+                    <span class="cat-badge">09 · Growth</span>
+                  </div>
+                  <div class="p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                      <h3 class="text-sm font-extrabold text-[var(--text-primary)]">Self-Help</h3>
+                      <button type="button" data-category-jump="self-help" data-category-label="Self-Help" class="cat-btn">Explore</button>
+                    </div>
+                    <p class="mt-1 line-clamp-2 text-xs text-[var(--text-secondary)]">Lasting habits, deep focus, and daily clarity.</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Indicators + Hint -->
+            <div class="mt-3 flex flex-col items-center gap-2">
+              <div id="cat-dots" class="flex items-center gap-1.5"></div>
+              <p class="inline-flex items-center gap-1.5 font-mono text-[10px] text-[var(--text-secondary)]">
+                <i class="fa-solid fa-left-right text-[var(--accent-primary)]"></i>
+                <span>Drag, swipe, or click side cards</span>
+              </p>
+            </div>
           </div>
+        </section>
 
-          <button
-            id="auth-submit-btn"
-            type="submit"
-            class="glass-btn-primary mt-1 py-3 rounded-xl font-semibold text-sm cursor-pointer"
-          >
-            Sign In
-          </button>
-        </form>
-      </div>
-    </div>
+        <!-- Featured Books: Compact 6-Column Grid -->
+        <section id="books" class="py-14 sm:py-20">
+          <div class="mx-auto max-w-7xl px-5 sm:px-8">
+            <div class="fade-in flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+              <div>
+                <span class="font-mono text-xs font-medium tracking-[0.18em] text-[var(--accent-primary)]">
+                  CURATED CATALOG
+                </span>
+                <div class="mt-2 flex items-baseline gap-3">
+                  <h2 class="text-2xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-3xl lg:text-4xl">
+                    Featured books.
+                  </h2>
+                  <span id="books-count" class="font-mono text-xs text-[var(--text-secondary)]">
+                    12 titles
+                  </span>
+                </div>
+              </div>
 
-    <!-- Toast Notifications -->
-    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+              <!-- Portfolio-Style Segmented Filter Tabs -->
+              <div
+                role="tablist"
+                aria-label="Filter books by category"
+                class="no-scrollbar inline-flex max-w-full gap-1 overflow-x-auto rounded-2xl border border-[var(--surface-border)] bg-[var(--surface)] p-1.5 shadow-sm backdrop-blur-xl"
+              >
+                <button type="button" class="filter-chip is-active shrink-0" data-filter="all">All</button>
+                <button type="button" class="filter-chip shrink-0" data-filter="self-help">Self-Help</button>
+                <button type="button" class="filter-chip shrink-0" data-filter="mindset">Mindset</button>
+                <button type="button" class="filter-chip shrink-0" data-filter="business">Business</button>
+                <button type="button" class="filter-chip shrink-0" data-filter="romance">Romance</button>
+                <button type="button" class="filter-chip shrink-0" data-filter="saved">
+                  <i class="fa-solid fa-heart mr-1 text-[10px] text-rose-400"></i>Saved
+                </button>
+              </div>
+            </div>
 
-    <!-- Main Script -->
-    <script src="main.js"></script>
-  </body>
-</html>
+            <!-- Compact 2 / 3 / 4 / 5 / 6 Column Grid -->
+            <div
+              id="books-grid"
+              class="fade-in mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6"
+            >
+              <!-- Book 1 -->
+              <article class="book-card tilt-card" data-id="book-1" data-title="The Art of Being Alone" data-category="self-help" data-rating="4.5" data-price="199" data-mrp="249" data-image="assets/theartofbeingalone.jpg">
+                <div class="relative p-2 pb-0">
+                  <div class="h-40 overflow-hidden rounded-xl bg-[var(--bg-primary)] sm:h-44">
+                    <img src="assets/theartofbeingalone.jpg" alt="The Art of Being Alone" class="book-cover h-full w-full cursor-pointer object-cover" />
+                  </div>
+                  <span class="discount-pill absolute top-3.5 left-3.5">-20%</span>
+                  <button type="button" aria-label="Save The Art of Being Alone" class="wishlist-toggle-btn icon-circle absolute top-3.5 right-3.5 flex h-7 w-7 cursor-pointer items-center justify-center rounded-full">
+                    <i class="fa-regular fa-heart text-[10px]"></i>
+                  </button>
+                </div>
+                <div class="flex flex-1 flex-col p-2.5 sm:p-3">
+                  <div class="flex items-center justify-between gap-1">
+                    <span class="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-primary)]">Self-Help</span>
+                    <span class="inline-flex items-center gap-0.5 font-mono text-[10px] text-[var(--text-secondary)]"><i class="fa-solid fa-star text-[9px] text-amber-400"></i>4.5</span>
+                  </div>
+                  <h3 class="mt-1 cursor-pointer truncate text-[13px] font-bold leading-snug text-[var(--text-primary)]" title="The Art of Being Alone">
+                    The Art of Being Alone
+                  </h3>
+                  <div class="mt-auto flex items-center justify-between gap-1.5 pt-2.5">
+                    <div class="flex items-baseline gap-1.5">
+                      <span class="text-sm font-extrabold text-[var(--text-primary)]">₹199</span>
+                      <span class="font-mono text-[10px] text-[var(--text-secondary)] line-through">₹249</span>
+                    </div>
+                    <button type="button" class="add-to-cart-btn btn-accent inline-flex shrink-0 cursor-pointer items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-bold">
+                      <i class="fa-solid fa-plus text-[9px]"></i>
+                      <span>Add</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Book 2 -->
+              <article class="book-card tilt-card" data-id="book-2" data-title="The Subtle Art of Not Giving a F*ck" data-category="mindset" data-rating="4.6" data-price="199" data-mrp="249" data-image="assets/the subtle art of not giving a f.jpg">
+                <div class="relative p-2 pb-0">
+                  <div class="h-40 overflow-hidden rounded-xl bg-[var(--bg-primary)] sm:h-44">
+                    <img src="assets/the subtle art of not giving a f
