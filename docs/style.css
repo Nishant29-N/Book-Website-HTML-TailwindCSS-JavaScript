@@ -395,7 +395,7 @@
   .toast-pill.is-leaving { animation: toastOut 0.22s ease forwards; }
 
   .fade-in {
-    opacity: 0;
+    opacity: 1;
     transform: translateY(16px);
     transition: opacity 550ms cubic-bezier(0.22, 1, 0.36, 1), transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
   }
